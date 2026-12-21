@@ -6,7 +6,7 @@ footer, and lifecycle polling loop.
 
 from typing import Optional
 import customtkinter as ctk
-from tkinter import messagebox
+from tkinter import messagebox, TclError
 
 from config.settings import (
     APP_NAME_FA, WINDOW_DEFAULT_WIDTH, WINDOW_DEFAULT_HEIGHT,
@@ -111,28 +111,40 @@ class MainWindow(ctk.CTk):
 
     def _launch_simulator(self, sim_id: str):
         sim = next((s for s in self.config_manager.get_simulators() if s.get("id") == sim_id), None)
+        fa = Localization.get_language() == "fa"
         if not sim:
-            messagebox.showerror("خطا", "شبیه‌ساز در رجیستری یافت نشد.")
+            messagebox.showerror("خطا" if fa else "Error",
+                                 "شبیه‌ساز در رجیستری یافت نشد." if fa else "Simulator not found in the registry.")
             return
 
         exe_path = self.config_manager.resolve_executable_path(sim)
         if not exe_path:
-            messagebox.showerror(
-                "خطای فایل اجرایی",
-                f"فایل اجرایی شبیه‌ساز «{sim.get('title_fa')}» در مسیر مشخص شده یافت نشد.\n\n"
-                f"مسیر تعریف‌شده: {sim.get('executable')}"
-            )
+            path = sim.get("executable")
+            messagebox.showerror("خطای فایل اجرایی" if fa else "Executable missing",
+                                 f"فایل اجرایی یافت نشد.\n{path}" if fa else f"Executable not found.\n{path}")
             return
 
+        def finish_launch(ok: bool):
+            self.grid_view.update_states()
+            if not ok:
+                if Localization.get_language() == "fa":
+                    messagebox.showerror("خطا در اجرا", "پنجرهٔ شبیه‌ساز باز نشد.")
+                else:
+                    messagebox.showerror("Launch failed", "The simulator window did not open.")
+
         def _on_started_cb(ok: bool, info_msg: str):
-            try:
-                self.after(0, self.grid_view.update_states)
-            except Exception:
-                pass
+            if ok or info_msg == "window_not_ready":
+                try:
+                    self.after(0, finish_launch, ok)
+                except (RuntimeError, TclError):
+                    pass
 
         success, msg = self.process_manager.launch(sim_id, exe_path, on_started=_on_started_cb)
         if not success:
-            messagebox.showerror("خطا در اجرا", msg)
+            if Localization.get_language() == "fa":
+                messagebox.showerror("خطا در اجرا", msg)
+            else:
+                messagebox.showerror("Launch failed", f"Could not start {sim.get('title_en')}.")
         self.grid_view.update_states()
 
     def _start_status_polling(self):

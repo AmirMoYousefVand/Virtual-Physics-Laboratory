@@ -29,24 +29,19 @@ class ConfigManager:
 
     def load(self):
         """Loads configuration from JSON file with fallback."""
-        if os.path.exists(self.config_path):
+        # Portable installations keep edits next to the launcher.
+        external = os.path.join(get_base_dir(), self.config_rel_path)
+        embedded = resource_path(self.config_rel_path)
+        for path in dict.fromkeys((external, embedded)):
+            if not os.path.isfile(path):
+                continue
             try:
-                with open(self.config_path, "r", encoding="utf-8") as f:
-                    self.data = json.load(f)
+                with open(path, "r", encoding="utf-8") as fp:
+                    self.data = json.load(fp)
+                self.config_path = path
                 return
-            except Exception as e:
-                print(f"Error loading {self.config_path}: {e}")
-
-        # Try base directory if resource_path was different
-        alt_path = os.path.join(get_base_dir(), self.config_rel_path)
-        if os.path.exists(alt_path):
-            try:
-                with open(alt_path, "r", encoding="utf-8") as f:
-                    self.data = json.load(f)
-                self.config_path = alt_path
-                return
-            except Exception as e:
-                print(f"Error loading alt config: {e}")
+            except (OSError, ValueError) as exc:
+                print(f"Error loading {path}: {exc}")
 
     def save(self) -> bool:
         """Persists current registry back to JSON."""

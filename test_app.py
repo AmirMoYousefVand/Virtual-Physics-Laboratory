@@ -23,7 +23,8 @@ def run_tests():
     # 1. Config Manager Test
     cfg = ConfigManager()
     sims = cfg.get_simulators()
-    assert len(sims) >= 2, f"Expected at least 2 simulators, found {len(sims)}"
+    expected = {"spectrometer", "young_double_slit", "newton_rings", "air_wedge"}
+    assert expected <= {sim["id"] for sim in sims}, "Missing a bundled optics experiment"
     print(f"✓ ConfigManager loaded {len(sims)} simulators.")
 
     for s in sims:
@@ -33,7 +34,7 @@ def run_tests():
 
     # 2. Filter Test
     optics = cfg.filter_simulators(category="optics")
-    assert len(optics) >= 2, "Expected at least 2 optics simulators"
+    assert expected <= {sim["id"] for sim in optics}, "Missing an optics card"
     print(f"✓ Category filter 'optics': {len(optics)} found.")
 
     search_res = cfg.filter_simulators(query="یانگ")

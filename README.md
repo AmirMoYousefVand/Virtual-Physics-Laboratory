@@ -27,6 +27,14 @@ An integrated, extensible desktop laboratory suite for launching, exploring, and
    - Optical slab path insertion and spatial coherence pre-barrier ($S_0$) modeling
    - 22-column scientific CSV dataset, 3D CAD OBJ model, and high-DPI figures
 
+3. **Newton’s Rings Experiment**
+   - Reflected, transmitted and polychromatic fringes with a traveling microscope.
+   - Paired diameter readings, finite differences and a D²-versus-order fit.
+
+4. **Air Wedge Experiment**
+   - Spacer and plate controls, deformable film, live intensity and wave plots.
+   - Vernier readings, fringe-spacing fit and thickness estimation.
+
 ---
 
 ## Suite Highlights

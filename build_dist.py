@@ -4,6 +4,7 @@ Automated Distribution Packaging Script for CFU Virtual Laboratory Suite.
 Compiles launcher with PyInstaller and packages complete portable zip for festival submission.
 """
 
+import json
 import os
 import sys
 import shutil
@@ -12,7 +13,7 @@ import zipfile
 
 def run_command(cmd, description):
     print(f"\n[STEP] {description}...")
-    res = subprocess.run(cmd, shell=True)
+    res = subprocess.run(cmd)
     if res.returncode != 0:
         print(f"[ERROR] Failed: {description}")
         sys.exit(res.returncode)
@@ -32,17 +33,17 @@ def main():
     root_dir = os.path.dirname(os.path.abspath(__file__))
     os.chdir(root_dir)
 
-    # 1. Clean previous build artifacts
-    print("\n[STEP] Cleaning old build artifacts...")
-    for folder in ["build", "dist"]:
-        if os.path.exists(folder):
-            try:
-                shutil.rmtree(folder)
-            except Exception as e:
-                print(f"Warning cleaning {folder}: {e}")
+    with open("config/simulators.json", encoding="utf-8") as config_file:
+        registry = json.load(config_file)
+    missing = [
+        sim["executable"] for sim in registry["simulators"]
+        if not os.path.isfile(sim["executable"])
+    ]
+    if missing:
+        sys.exit("Missing portable executables: " + ", ".join(missing))
 
-    # 2. Run PyInstaller
-    run_command(f'pyinstaller --noconfirm --clean cfu_lab.spec', "Compiling CFU_Virtual_Laboratory.exe")
+    run_command([sys.executable, "-m", "PyInstaller", "--noconfirm", "cfu_lab.spec"],
+                "Compiling CFU_Virtual_Laboratory.exe")
 
     # 3. Assemble Portable Bundle
     bundle_name = "CFU_Virtual_Laboratory_v1.0.0"
@@ -94,6 +95,8 @@ def main():
         "3. در صفحه نخست، شبیه‌سازهای زیر در دسترس می‌باشند:\n"
         "   • شبیه‌ساز اسپکترومتر اپتیکی و توری پراش (با ورنیه‌های دوطرفه و خطوط طیفی عناصر)\n"
         "   • شبیه‌ساز آزمایش دوشکاف یانگ (اپتیک موجی، نمودار شدت و تک‌فوتون کوانتومی)\n"
+        "   • حلقه‌های نیوتون (اندازه‌گیری قطر و شعاع انحنای عدسی)\n"
+        "   • گوه هوا (اندازه‌گیری ضخامت و تختی سطح)\n"
         "4. با فشردن دکمه «ورود به شبیه‌ساز»، شبیه‌ساز انتخاب‌شده باز می‌شود (لطفاً ۳ الی ۵ ثانیه جهت بارگذاری اولیه شبیه‌ساز شکیبا باشید).\n"
         "5. در صورتی که شبیه‌ساز قبلاً باز شده باشد، با کلیک مجدد، پنجره آن مستقیماً به جلوی تصویر آورده می‌شود.\n"
         "6. قابلیت افزودن شبیه‌سازهای جدید از طریق دکمه «+ افزودن شبیه‌ساز» یا ویرایش فایل config/simulators.json فراهم است.\n\n"

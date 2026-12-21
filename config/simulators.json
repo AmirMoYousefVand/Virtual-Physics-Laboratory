@@ -36,11 +36,16 @@
       "description_fa": "شبیه‌ساز گونیومتر آزمایشگاهی زاویه‌ای با ورنیه‌های دوطرفه، خطوط طیف نشری اتمی عناصر، توری پراش و محاسبه دقیق طول موج نور.",
       "description_en": "High-precision goniometric spectrometer with dual vernier reading, atomic emission spectra, and diffraction grating analysis.",
       "executable": "simulators/SpectroMeter_Simulator.exe",
-      "fallback_path": "D:/SpectroMeter Simulator/dist/SpectroMeter_Simulator.exe",
       "icon": "assets/icons/spectrometer.png",
       "author_fa": "امیرمحمد یوسف‌وند",
       "version": "1.1.1",
-      "tags": ["طیف‌سنج", "اپتیک", "توری پراش", "ورنیه", "طیف نشری"]
+      "tags": [
+        "طیف‌سنج",
+        "اپتیک",
+        "توری پراش",
+        "ورنیه",
+        "طیف نشری"
+      ]
     },
     {
       "id": "young_double_slit",
@@ -50,11 +55,50 @@
       "description_fa": "شبیه‌ساز تداخل و پراش دو شکاف، بررسی رفتار موجی نور، پروفایل شدت نور و شبیه‌سازی تک‌فوتون کوانتومی با ثبت تجمع آشکارساز.",
       "description_en": "Wave optics interference and diffraction simulator, intensity profile plotting, and single-photon quantum buildup demonstration.",
       "executable": "simulators/Young_Double_Slit_Simulator.exe",
-      "fallback_path": "D:/physics sims/dist/Young_Double_Slit_Simulator.exe",
       "icon": "assets/icons/young_double_slit.png",
       "author_fa": "امیرمحمد یوسف‌وند",
       "version": "1.0.0",
-      "tags": ["اپتیک موجی", "یانگ", "تداخل", "کوانتوم", "پراش"]
+      "tags": [
+        "اپتیک موجی",
+        "یانگ",
+        "تداخل",
+        "کوانتوم",
+        "پراش"
+      ]
+    },
+    {
+      "id": "newton_rings",
+      "title_fa": "آزمایش حلقه‌های نیوتون",
+      "title_en": "Newton’s Rings Experiment",
+      "category": "optics",
+      "description_fa": "تداخل لایهٔ نازک، اندازه‌گیری قطر حلقه‌ها با ورنیه و محاسبهٔ شعاع انحنای عدسی.",
+      "description_en": "Thin-film interference, traveling-microscope readings, and curvature-radius measurement.",
+      "executable": "simulators/Newton_Rings_Simulator.exe",
+      "icon": "assets/icons/newton_rings.png",
+      "author_fa": "امیرمحمد یوسف‌وند",
+      "version": "1.0.0",
+      "tags": [
+        "اپتیک",
+        "تداخل",
+        "ورنیه"
+      ]
+    },
+    {
+      "id": "air_wedge",
+      "title_fa": "آزمایش گوه هوا",
+      "title_en": "Air Wedge Experiment",
+      "category": "optics",
+      "description_fa": "تداخل گوه‌ای، اندازه‌گیری ضخامت فاصله‌گذار و بررسی تختی سطوح اپتیکی.",
+      "description_en": "Wedge interference, fringe-spacing analysis, spacer measurement, and optical flatness.",
+      "executable": "simulators/Air_Wedge_Experiment_Simulator.exe",
+      "icon": "assets/icons/air_wedge.png",
+      "author_fa": "امیرمحمد یوسف‌وند",
+      "version": "1.0.0",
+      "tags": [
+        "اپتیک",
+        "تداخل",
+        "ورنیه"
+      ]
     }
   ]
 }
