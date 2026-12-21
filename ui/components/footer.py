@@ -12,7 +12,7 @@ from utils.font_manager import FontManager
 from utils.resource_utils import resource_path
 from core.localization import Localization
 
-GITHUB_PROFILE_URL = "https://github.com/AmirMoYousefVand"
+GITHUB_REPO_URL = "https://github.com/AmirMoYousefVand/Virtual-Physics-Laboratory"
 
 class Footer(ctk.CTkFrame):
     def __init__(self, master, **kwargs):
@@ -43,7 +43,7 @@ class Footer(ctk.CTkFrame):
         )
         self.credits_lbl.pack(side="left")
 
-        # Center / Right: GitHub Profile Button
+        # Center / Right: GitHub Repository Button
         gh_path = resource_path(os.path.join("assets", "branding", "github-mark.png"))
         self.gh_img = None
         if os.path.exists(gh_path):
@@ -79,7 +79,7 @@ class Footer(ctk.CTkFrame):
         self.rights_lbl.pack(side="right", padx=12)
 
     def _open_github(self):
-        webbrowser.open_new_tab(GITHUB_PROFILE_URL)
+        webbrowser.open_new_tab(GITHUB_REPO_URL)
 
     def update_texts(self):
         self.credits_lbl.configure(text=Localization.tr("footer_credits"))
