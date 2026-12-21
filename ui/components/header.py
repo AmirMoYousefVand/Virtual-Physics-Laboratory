@@ -14,6 +14,7 @@ from config.settings import (
 from utils.font_manager import FontManager
 from utils.resource_utils import resource_path
 from core.localization import Localization
+from ui.lab_style import decorate_button, family, spectral_strip, tone_header
 
 class Header(ctk.CTkFrame):
     def __init__(
@@ -35,7 +36,12 @@ class Header(ctk.CTkFrame):
         self.on_about = on_about
         self.on_language_toggle = on_language_toggle
 
+        tone_header(self)
         self._build_ui()
+        decorate_button(self.btn_add, "plus")
+        decorate_button(self.btn_about, "info")
+        decorate_button(self.btn_lang, "language")
+        self.update_texts()
 
     def _build_ui(self):
         # Configure grid: Left (Action Buttons), Center (Spacer), Right (Logo & Title) in RTL feel
@@ -43,7 +49,7 @@ class Header(ctk.CTkFrame):
         self.grid_columnconfigure(1, weight=0)  # Controls
 
         # Container for Branding (Title + Logo)
-        brand_frame = ctk.CTkFrame(self, fg_color="transparent")
+        brand_frame = self.brand_frame = ctk.CTkFrame(self, fg_color="transparent")
         brand_frame.grid(row=0, column=0, padx=20, pady=8, sticky="w")
 
         # Load Logo
@@ -52,13 +58,13 @@ class Header(ctk.CTkFrame):
             try:
                 pil_logo = Image.open(logo_path).resize((40, 40), Image.Resampling.LANCZOS)
                 self.logo_img = ctk.CTkImage(light_image=pil_logo, dark_image=pil_logo, size=(40, 40))
-                logo_lbl = ctk.CTkLabel(brand_frame, image=self.logo_img, text="")
+                logo_lbl = self.logo_lbl = ctk.CTkLabel(brand_frame, image=self.logo_img, text="")
                 logo_lbl.pack(side="left", padx=(0, 12))
             except Exception:
                 pass
 
         # Title and Subtitle labels
-        text_box = ctk.CTkFrame(brand_frame, fg_color="transparent")
+        text_box = self.text_box = ctk.CTkFrame(brand_frame, fg_color="transparent")
         text_box.pack(side="left", fill="both")
 
         self.title_lbl = ctk.CTkLabel(
@@ -78,9 +84,11 @@ class Header(ctk.CTkFrame):
             anchor="w"
         )
         self.subtitle_lbl.pack(anchor="w", pady=(1, 0))
+        self.spectral_rule = ctk.CTkLabel(text_box, text="", image=spectral_strip(), height=3)
+        self.spectral_rule.pack(anchor="w", pady=(5, 1))
 
         # Controls Container (Right side)
-        ctrl_frame = ctk.CTkFrame(self, fg_color="transparent")
+        ctrl_frame = self.ctrl_frame = ctk.CTkFrame(self, fg_color="transparent")
         ctrl_frame.grid(row=0, column=1, padx=20, pady=8, sticky="e")
 
         # Add Simulator Button
@@ -146,10 +154,23 @@ class Header(ctk.CTkFrame):
         sep.grid(row=1, column=0, columnspan=2, sticky="ew")
 
     def update_texts(self):
-        """Refreshes text on language change."""
-        self.title_lbl.configure(text=Localization.tr("app_title"))
-        self.subtitle_lbl.configure(text=Localization.tr("app_subtitle"))
-        self.btn_add.configure(text=Localization.tr("btn_add_simulator"))
-        self.btn_about.configure(text=Localization.tr("btn_about"))
-        curr_lang = Localization.get_language().upper()
-        self.btn_lang.configure(text=f" {curr_lang}")
+        """Refresh localized text, reading order, and logical alignment."""
+        rtl = Localization.get_language() == "fa"
+        side, edge = ("right", "e") if rtl else ("left", "w")
+        self.grid_columnconfigure(int(rtl), weight=1)
+        self.grid_columnconfigure(int(not rtl), weight=0)
+        self.brand_frame.grid_configure(column=int(rtl), sticky=edge)
+        self.ctrl_frame.grid_configure(column=int(not rtl), sticky="w" if rtl else "e")
+        if hasattr(self, "logo_lbl"):
+            self.logo_lbl.pack_configure(side=side, padx=(12, 0) if rtl else (0, 12))
+        self.text_box.pack_configure(side=side)
+        self.title_lbl.configure(text=Localization.tr("app_title"), anchor=edge, font=(family(rtl), 18, "bold"))
+        self.subtitle_lbl.configure(text=Localization.tr("app_subtitle"), anchor=edge, font=(family(rtl), 11))
+        for label in (self.title_lbl, self.subtitle_lbl, self.spectral_rule):
+            label.pack_configure(anchor=edge)
+        self.btn_add.configure(text=Localization.tr("btn_add_simulator"), font=(family(rtl), 12, "bold"))
+        self.btn_about.configure(text=Localization.tr("btn_about"), font=(family(rtl), 12))
+        self.btn_lang.configure(text="English" if rtl else "فارسی", font=("Vazirmatn", 12, "bold"))
+        for button in (self.btn_add, self.btn_about, self.btn_lang):
+            button.pack_configure(side=side)
+            button.configure(compound=side)

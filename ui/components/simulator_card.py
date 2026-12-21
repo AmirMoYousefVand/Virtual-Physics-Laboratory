@@ -18,6 +18,7 @@ from config.settings import (
 from utils.font_manager import FontManager
 from utils.resource_utils import resource_path
 from core.localization import Localization
+from ui.lab_style import decorate_button, family
 
 class SimulatorCard(ctk.CTkFrame):
     def __init__(
@@ -51,6 +52,8 @@ class SimulatorCard(ctk.CTkFrame):
 
     def _build_ui(self):
         lang = Localization.get_language()
+        rtl = lang == "fa"
+        side, other, edge = ("right", "left", "e") if rtl else ("left", "right", "w")
 
         # Inner padding frame
         self.inner = ctk.CTkFrame(self, fg_color="transparent")
@@ -60,7 +63,7 @@ class SimulatorCard(ctk.CTkFrame):
         top_bar = ctk.CTkFrame(self.inner, fg_color="transparent")
         top_bar.pack(fill="x", pady=(0, 8))
 
-        cat_name = self.sim_data.get("category", "General")
+        cat_name = self.sim_data.get("category_label", self.sim_data.get("category", ""))
 
         # Load category icon
         self.cat_img = None
@@ -84,7 +87,7 @@ class SimulatorCard(ctk.CTkFrame):
             height=26,
             padx=10
         )
-        self.cat_badge.pack(side="left")
+        self.cat_badge.pack(side=side)
 
         # Load status icons
         self._load_status_icons()
@@ -97,7 +100,7 @@ class SimulatorCard(ctk.CTkFrame):
             height=26,
             padx=10
         )
-        self.status_badge.pack(side="right")
+        self.status_badge.pack(side=other)
         self._update_status_badge()
 
         # 2. Main Content: Icon + Title
@@ -111,35 +114,35 @@ class SimulatorCard(ctk.CTkFrame):
                 pil_icon = Image.open(self.icon_path).resize((48, 48), Image.Resampling.LANCZOS)
                 self.icon_img = ctk.CTkImage(light_image=pil_icon, dark_image=pil_icon, size=(48, 48))
                 icon_lbl = ctk.CTkLabel(content_frame, image=self.icon_img, text="")
-                icon_lbl.pack(side="left", padx=(0, 12))
+                icon_lbl.pack(side=side, padx=(12, 0) if rtl else (0, 12))
             except Exception:
                 pass
 
         # Titles Frame
         title_box = ctk.CTkFrame(content_frame, fg_color="transparent")
-        title_box.pack(side="left", fill="both", expand=True)
+        title_box.pack(side=side, fill="both", expand=True)
 
         title_fa = self.sim_data.get("title_fa", "")
         self.title_lbl = ctk.CTkLabel(
             title_box,
             text=title_fa if lang == "fa" else self.sim_data.get("title_en", title_fa),
-            font=FontManager.get_persian_font(size=14, weight="bold"),
+            font=(family(rtl), 15, "bold"),
             text_color=TEXT_PRIMARY,
-            anchor="w",
-            justify="left"
+            anchor=edge,
+            justify=side
         )
-        self.title_lbl.pack(anchor="w")
+        self.title_lbl.pack(anchor=edge)
 
         title_en = self.sim_data.get("title_en", "")
         if title_en:
             self.sub_lbl = ctk.CTkLabel(
                 title_box,
                 text=title_en if lang == "fa" else title_fa,
-                font=FontManager.get_english_font(size=10, weight="normal"),
+                font=(family(not rtl), 10),
                 text_color=TEXT_SECONDARY,
-                anchor="w"
+                anchor=edge
             )
-            self.sub_lbl.pack(anchor="w", pady=(1, 0))
+            self.sub_lbl.pack(anchor=edge, pady=(1, 0))
 
         # 3. Description (Wrapped)
         desc_fa = self.sim_data.get("description_fa", "")
@@ -147,23 +150,24 @@ class SimulatorCard(ctk.CTkFrame):
         self.desc_lbl = ctk.CTkLabel(
             self.inner,
             text=desc_fa if lang == "fa" else desc_en,
-            font=FontManager.get_persian_font(size=10),
+            font=(family(rtl), 11),
             text_color=TEXT_SECONDARY,
             wraplength=400,
-            justify="left",
-            anchor="w"
+            justify=side,
+            anchor=edge
         )
         self.desc_lbl.pack(fill="x", pady=(2, 8))
+        self.inner.bind("<Configure>", lambda event: self.desc_lbl.configure(wraplength=max(120, self._reverse_widget_scaling(event.width)-16)), add="+")
 
         # 4. Tags
         tags = self.sim_data.get("tags", [])
-        if tags:
+        if tags and rtl:
             tags_frame = ctk.CTkFrame(self.inner, fg_color="transparent")
             tags_frame.pack(fill="x", pady=(0, 10))
             for t in tags[:3]:
                 t_lbl = ctk.CTkLabel(
                     tags_frame,
-                    text=f"#{t}",
+                    text=t,
                     font=FontManager.get_persian_font(size=9),
                     text_color=TEXT_MUTED,
                     fg_color="#1e293b",
@@ -171,7 +175,7 @@ class SimulatorCard(ctk.CTkFrame):
                     height=20,
                     padx=6
                 )
-                t_lbl.pack(side="left", padx=2)
+                t_lbl.pack(side=side, padx=2)
 
         # 5. Footer Line & Action Button
         footer = ctk.CTkFrame(self.inner, fg_color="transparent")
@@ -182,17 +186,17 @@ class SimulatorCard(ctk.CTkFrame):
         ver = self.sim_data.get("version", "1.0.0")
         self.info_lbl = ctk.CTkLabel(
             footer,
-            text=f"{author} | v{ver}",
+            text=f"{author} | v{ver}" if rtl else f"v{ver}",
             font=FontManager.get_persian_font(size=9),
             text_color=TEXT_MUTED
         )
-        self.info_lbl.pack(side="left")
+        self.info_lbl.pack(side=side)
 
         # Launch Button
         self.btn_launch = ctk.CTkButton(
             footer,
             text=self._get_launch_btn_text(),
-            font=FontManager.get_persian_font(size=12, weight="bold"),
+            font=(family(rtl), 12, "bold"),
             fg_color=self._get_launch_btn_color(),
             hover_color=ACCENT_BLUE_HOVER,
             corner_radius=8,
@@ -200,7 +204,8 @@ class SimulatorCard(ctk.CTkFrame):
             width=150,
             command=self._on_click_launch
         )
-        self.btn_launch.pack(side="right")
+        decorate_button(self.btn_launch, "launch", rtl)
+        self.btn_launch.pack(side=other)
 
     def _get_launch_btn_text(self) -> str:
         if not self.is_available:

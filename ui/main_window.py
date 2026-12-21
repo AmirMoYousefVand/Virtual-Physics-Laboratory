@@ -13,7 +13,7 @@ from config.settings import (
     WINDOW_MIN_WIDTH, WINDOW_MIN_HEIGHT, BG_MAIN,
     STATUS_CHECK_INTERVAL_MS, APPEARANCE_MODE, DEFAULT_COLOR_THEME
 )
-from utils.resource_utils import apply_window_icon
+from ui.lab_style import register_identity
 from core.config_manager import ConfigManager
 from core.process_manager import ProcessManager
 from core.localization import Localization
@@ -37,11 +37,11 @@ class MainWindow(ctk.CTk):
         self.process_manager = ProcessManager()
 
         # Window configuration
-        self.title(APP_NAME_FA)
+        self.title(Localization.tr("app_title"))
         self.geometry(f"{WINDOW_DEFAULT_WIDTH}x{WINDOW_DEFAULT_HEIGHT}")
         self.minsize(WINDOW_MIN_WIDTH, WINDOW_MIN_HEIGHT)
         self.configure(fg_color=BG_MAIN)
-        apply_window_icon(self)
+        register_identity(self, "CFU.VirtualLaboratory.Launcher.1.0")
         self._center_window()
 
         self._active_category = "all"
@@ -73,7 +73,7 @@ class MainWindow(ctk.CTk):
             on_about=self._open_about_dialog,
             on_language_toggle=self._toggle_language
         )
-        self.header.pack(fill="x", side="top")
+        self.header.pack(fill="x", side="top", padx=12, pady=(10, 4))
 
         # 2. Filter Bar
         self.filter_bar = FilterBar(
@@ -81,7 +81,7 @@ class MainWindow(ctk.CTk):
             categories=self.config_manager.get_categories(),
             on_filter_changed=self._on_filter_changed
         )
-        self.filter_bar.pack(fill="x", side="top")
+        self.filter_bar.pack(fill="x", side="top", padx=12, pady=(0, 5))
 
         # 3. Main Grid of Simulators
         self.grid_view = SimulatorGrid(

@@ -12,6 +12,8 @@ from ui.components.simulator_card import SimulatorCard
 from core.config_manager import ConfigManager
 from core.process_manager import ProcessManager
 
+from core.localization import Localization
+
 class SimulatorGrid(ctk.CTkScrollableFrame):
     def __init__(
         self,
@@ -57,7 +59,7 @@ class SimulatorGrid(ctk.CTkScrollableFrame):
         card_list = list(self.cards.values())
         for idx, card in enumerate(card_list):
             row = idx if self._current_cols == 1 else idx // 2
-            col = 0 if self._current_cols == 1 else idx % 2
+            col = 0 if self._current_cols == 1 else (1 - idx % 2 if Localization.get_language() == "fa" else idx % 2)
             card.grid_configure(row=row, column=col, padx=10, pady=8, sticky="nsew")
 
     def populate(self, simulators: List[Dict[str, Any]]):
@@ -81,6 +83,9 @@ class SimulatorGrid(ctk.CTkScrollableFrame):
             empty_lbl.grid(row=0, column=0, columnspan=2, pady=60)
             return
 
+        lang = Localization.get_language()
+        categories = self.config_manager.get_categories()
+        category_names = {item["id"]: item.get(f"name_{lang}", item["id"]) for item in categories}
         for idx, sim in enumerate(simulators):
             sim_id = sim.get("id", "")
             exe_path = self.config_manager.resolve_executable_path(sim)
@@ -89,11 +94,11 @@ class SimulatorGrid(ctk.CTkScrollableFrame):
             icon_path = self.config_manager.resolve_icon_path(sim)
 
             row = idx if self._current_cols == 1 else idx // 2
-            col = 0 if self._current_cols == 1 else idx % 2
+            col = 0 if self._current_cols == 1 else (1 - idx % 2 if Localization.get_language() == "fa" else idx % 2)
 
             card = SimulatorCard(
                 self,
-                sim_data=sim,
+                sim_data={**sim, "category_label": category_names.get(sim.get("category"), sim.get("category", ""))},
                 icon_path=icon_path,
                 is_available=is_available,
                 is_running=is_running,

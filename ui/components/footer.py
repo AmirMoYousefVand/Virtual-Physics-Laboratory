@@ -24,6 +24,7 @@ class Footer(ctk.CTkFrame):
             **kwargs
         )
         self._build_ui()
+        self.update_texts()
 
     def _build_ui(self):
         # Top border
@@ -83,3 +84,10 @@ class Footer(ctk.CTkFrame):
     def update_texts(self):
         self.credits_lbl.configure(text=Localization.tr("footer_credits"))
         self.rights_lbl.configure(text=Localization.tr("footer_rights"))
+        rtl = Localization.get_language() == "fa"
+        font = FontManager.get_persian_font(11) if rtl else FontManager.get_english_font(11)
+        self.credits_lbl.configure(font=font)
+        self.rights_lbl.configure(font=font)
+        self.credits_lbl.pack_configure(side="right" if rtl else "left")
+        for widget in (self.btn_github, self.rights_lbl):
+            widget.pack_configure(side="left" if rtl else "right")
