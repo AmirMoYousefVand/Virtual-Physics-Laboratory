@@ -46,7 +46,7 @@ def main():
                 "Compiling CFU_Virtual_Laboratory.exe")
 
     # 3. Assemble Portable Bundle
-    bundle_name = "CFU_Virtual_Laboratory_v1.0.0"
+    bundle_name = "CFU_Virtual_Laboratory_v1.1.0"
     portable_dir = os.path.join(root_dir, "dist", bundle_name)
     os.makedirs(portable_dir, exist_ok=True)
 
@@ -83,7 +83,7 @@ def main():
     readme_content = (
         "===============================================================\n"
         "سامانه جامع آزمایشگاه مجازی فیزیک - دانشگاه فرهنگیان\n"
-        "CFU Virtual Physics Laboratory Suite v1.0.0\n"
+        "CFU Virtual Physics Laboratory Suite v1.1.0\n"
         "===============================================================\n\n"
         "ویژه: جشنواره تولید محتوای الکترونیکی و آموزشی\n"
         "پژوهشگر و توسعه‌دهنده: امیرمحمد یوسف‌وند\n"

@@ -6,7 +6,7 @@ APP_NAME_FA = "آزمایشگاه مجازی فیزیک"
 APP_SUBTITLE_FA = "مجموعه شبیه‌سازهای تعاملی فیزیک"
 APP_NAME_EN = "Virtual Physics Laboratory"
 APP_SUBTITLE_EN = "Interactive Physics Simulation Suite"
-APP_VERSION = "1.0.0"
+APP_VERSION = "1.1.0"
 
 # Window Settings (Optimized for 1280x720, 1366x768 & low-res displays)
 WINDOW_DEFAULT_WIDTH = 1160

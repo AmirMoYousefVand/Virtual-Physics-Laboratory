@@ -1,108 +1,72 @@
-# Virtual Physics Laboratory Suite (آزمایشگاه مجازی فیزیک)
+# CFU Virtual Physics Laboratory
 
-[![GitHub Repository](https://img.shields.io/badge/GitHub-AmirMoYousefVand%2FVirtual--Physics--Laboratory-181717?logo=github&logoColor=white)](https://github.com/AmirMoYousefVand/Virtual-Physics-Laboratory)
-[![Latest Release](https://img.shields.io/github/v/release/AmirMoYousefVand/Virtual-Physics-Laboratory?label=release&logo=github)](https://github.com/AmirMoYousefVand/Virtual-Physics-Laboratory/releases)
-[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
-[![Platform Windows](https://img.shields.io/badge/platform-Windows%2064--bit-0078D6.svg)](https://github.com/AmirMoYousefVand/Virtual-Physics-Laboratory)
-[![GUI CustomTkinter](https://img.shields.io/badge/GUI-CustomTkinter-10B981.svg)](https://github.com/TomSchimansky/CustomTkinter)
-[![License MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+A portable, bilingual Windows laboratory that launches four interactive optics experiments from one window.
 
-An integrated, extensible desktop laboratory suite for launching, exploring, and managing research-grade physics simulators. Engineered for university physics departments, wave optics laboratories, and modern physics education.
+[Windows download](https://github.com/AmirMoYousefVand/Virtual-Physics-Laboratory/releases/latest) · [Release notes](RELEASE_NOTES.md) · [فارسی](#راهنمای-فارسی) · [Issues](https://github.com/AmirMoYousefVand/Virtual-Physics-Laboratory/issues)
 
----
+![CFU Virtual Physics Laboratory desktop interface](docs/preview.png)
 
-## Bundled Interactive Simulators
+## Download and run
 
-1. **Optical Spectrometer & Diffraction Grating Simulator**
-   - High-precision circular goniometer ($360^\circ$ scale with $30'$ intervals)
-   - Dual magnified vernier loupes with $1'$ ($1/60^\circ$) Least Count
-   - Real atomic discharge spectra: Mercury (Hg), Sodium Doublet (Na D1/D2), Hydrogen Balmer Series, Helium (He), Neon (Ne)
-   - Equilateral glass prism Cauchy dispersion and minimum deviation angle ($D_{\min}$) measurements
-   - Automated Word report export with native Microsoft Office OMML equations
+1. Get [`CFU_Virtual_Laboratory_v1.1.0.zip`](https://github.com/AmirMoYousefVand/Virtual-Physics-Laboratory/releases/download/v1.1.0/CFU_Virtual_Laboratory_v1.1.0.zip) from [Releases](https://github.com/AmirMoYousefVand/Virtual-Physics-Laboratory/releases/latest).
+2. Extract the entire ZIP. Open `CFU_Virtual_Laboratory.exe` inside the extracted folder.
+3. Choose an experiment card. Keep `simulators/`, `config/`, and `assets/` beside the launcher.
 
-2. **Thomas Young Double-Slit Experiment Simulator**
-   - Exact Fraunhofer wave-optics intensity modeling: $I(\theta) = I_0 \cos^2(\beta) \text{sinc}^2(\alpha)$
-   - Quantum wave-particle duality with single-photon/electron/buckyball detection build-up
-   - Which-way observer effect simulating wavefunction collapse and quantum decoherence
-   - Optical slab path insertion and spatial coherence pre-barrier ($S_0$) modeling
-   - 22-column scientific CSV dataset, 3D CAD OBJ model, and high-DPI figures
+## Included experiments
 
-3. **Newton’s Rings Experiment**
-   - Reflected, transmitted and polychromatic fringes with a traveling microscope.
-   - Paired diameter readings, finite differences and a D²-versus-order fit.
+| Experiment | What you can measure |
+| --- | --- |
+| [Young Double-Slit Simulator](https://github.com/AmirMoYousefVand/Double-slit-experiment-Simulator) | Fringe spacing and buildup of particle detections |
+| [Optical SpectroMeter Simulator](https://github.com/AmirMoYousefVand/SpectroMeter-Simulator) | Diffraction angles, emission lines and prism dispersion |
+| [Newton’s Rings Simulator](https://github.com/AmirMoYousefVand/Newton-Rings-Simulator) | Dark-ring diameters and lens curvature |
+| [Air Wedge Experiment Simulator](https://github.com/AmirMoYousefVand/Air-Wedge-Experiment-Simulator) | Fringe spacing, spacer thickness and plate flatness |
 
-4. **Air Wedge Experiment**
-   - Spacer and plate controls, deformable film, live intensity and wave plots.
-   - Vernier readings, fringe-spacing fit and thickness estimation.
+## Features
 
----
+- **Four ready-to-run experiments** · Open Young, the SpectroMeter, Newton’s Rings, or the Air Wedge from its own card.
+- **Bilingual catalog** · Use Persian RTL or English, search the catalog, and filter by category.
+- **Portable deployment** · Run the desktop suite from an extracted folder and use the registry to add your own simulators.
 
-## Suite Highlights
+English and Persian are available in the app, with a mirrored layout for Persian.
 
-- **Seamless Standalone Execution**: Fully portable package without requiring Python or external runtimes on target machines.
-- **Dynamic Extensibility**: Register custom simulators (executable or script) via GUI modal or `config/simulators.json` without recompilation.
-- **Process Lifecycle & Focus Management**: Independent working directory (`cwd`) isolation, preventing duplicate process instances and bringing running simulators to the foreground.
-- **Modern Titanium UI**: Acrylic-styled dark theme built with CustomTkinter, crisp typography using Vazirmatn and Space Grotesk, live search, and category filtering.
-- **Vector Iconography**: 100% clean vector icons without unstable emoji glyphs.
+## Run from source
 
----
+Use Python 3.11 or later on Windows.
 
-## Installation & Running
-
-### Option A: Portable Windows Bundle (Recommended)
-1. Download `CFU_Virtual_Laboratory_v1.0.0.zip` from [Releases](https://github.com/AmirMoYousefVand/Virtual-Physics-Laboratory/releases).
-2. Extract the archive.
-3. Run `CFU_Virtual_Laboratory.exe`.
-
-### Option B: Running from Source
-```bash
-git clone https://github.com/AmirMoYousefVand/Virtual-Physics-Laboratory.git
-cd Virtual-Physics-Laboratory
-pip install -r requirements.txt
+```powershell
+python -m pip install -r requirements.txt
 python main.py
-```
-
-### Running Verification Tests
-```bash
 python test_app.py
 ```
 
----
+The launcher source reads the executables listed in `config/simulators.json`. Copy the four corresponding release EXEs into `simulators/` before running the system test or building the portable ZIP. `python build_dist.py` creates the full bundle.
 
-## Project Structure
+To generate the standalone executable, install PyInstaller and run `python -m PyInstaller --noconfirm cfu_lab.spec`. The build output is in `dist/`.
 
-```
-├── main.py                  # Entry point and Windows AppID registration
-├── build_dist.py            # Automated packaging and distribution script
-├── cfu_lab.spec             # PyInstaller compilation specification
-├── test_app.py              # Automated verification test suite
-├── config/
-│   ├── settings.py          # Theme parameters, dimensions, and metadata
-│   └── simulators.json      # Dynamic simulator registry
-├── core/
-│   ├── config_manager.py    # JSON registry I/O, validation, and search filter
-│   ├── localization.py      # Bilingual typography and text cleaning
-│   └── process_manager.py   # Process execution, PID tracking, and window focus
-├── ui/
-│   ├── main_window.py       # Main window controller and status loop
-│   ├── components/          # Header, filter bar, simulator card grid, footer
-│   └── dialogs/             # Add simulator and about software dialogs
-├── utils/                   # GDI font loader, resource paths, Win32 window focus
-├── assets/                  # Branding (favicon, icon), fonts (Vazirmatn, Space Grotesk), icons
-└── simulators/              # Bundled simulator binaries
-```
+## راهنمای فارسی
 
----
+<div dir="rtl" lang="fa">
 
-## Author & Academic Affiliation
+**آزمایشگاه مجازی فیزیک دانشگاه فرهنگیان**
 
-- **Developer**: Amirmohammad Yousefvand
-- **Institution**: Farhangian University — Shahid Bahonar Campus, Arak
-- **Timeline**: Fall 2026 (پاییز ۱۴۰۵)
-- **GitHub Profile**: [AmirMoYousefVand](https://github.com/AmirMoYousefVand)
+یک آزمایشگاه قابل‌حمل و دوزبانه برای اجرای چهار شبیه‌ساز اپتیک از یک پنجره.
 
----
+چهار شبیه‌ساز آماده، جست‌وجو و فیلتر، رابط فارسی راست‌به‌چپ و بستهٔ قابل‌حمل.
 
-## License
+فایل [`CFU_Virtual_Laboratory_v1.1.0.zip`](https://github.com/AmirMoYousefVand/Virtual-Physics-Laboratory/releases/download/v1.1.0/CFU_Virtual_Laboratory_v1.1.0.zip) را کامل استخراج کنید، فایل `CFU_Virtual_Laboratory.exe` را باز کنید و کارت آزمایش را انتخاب کنید.
 
-This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
+کد برنامه تحت [مجوز MIT](LICENSE) منتشر شده است.
+
+</div>
+
+## License and credits
+
+The application code is licensed under the [MIT License](LICENSE). The bundled fonts use the SIL Open Font License 1.1. See [Vazirmatn](assets/fonts/Vazirmatn-OFL.txt) and [Space Grotesk](assets/fonts/SpaceGrotesk-OFL.txt).
+Each bundled simulator retains its own license and credit notices.
+
+## Contributors and contact
+
+Maintainer · **Amir Mohammad Yousefvand**, Farhangian University, Shahid Bahonar Campus, Arak.
+Release engineering, interface refinements, verification and documentation assistance · **OpenAI Codex**.
+
+Use [GitHub Issues](https://github.com/AmirMoYousefVand/Virtual-Physics-Laboratory/issues) for bugs, questions, and feedback.
